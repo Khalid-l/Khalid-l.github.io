@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phish or Legit? A phishing awareness game | Khalid AlFauzan</title>
-<meta name="description" content="A short phishing awareness game: eight sample emails, spot which are phishing and which are legitimate.">
+<meta name="description" content="A short phishing awareness game: three sample emails, spot which are phishing and which are legitimate.">
 <script>window.SB=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -111,8 +111,8 @@ footer{text-align:center;color:var(--subtle);font-size:.85rem;padding:0 0 50px}
 <header class="hd"><div class="wrap">
   <div class="eyebrow">// awareness game</div>
   <h1>Phish or <span class="grad">Legit?</span></h1>
-  <p class="lead">Eight sample emails. Decide which are phishing and which are real, then see the clues you could have spotted. All names, companies and links here are made up.</p>
-  <div class="chips"><span class="chip c2">Security awareness</span><span class="chip c1">Phishing</span><span class="chip c3">About 3 minutes</span></div>
+  <p class="lead">Three sample emails. Decide which are phishing and which are real, then see the clues you could have spotted. All names, companies and links here are made up.</p>
+  <div class="chips"><span class="chip c2">Security awareness</span><span class="chip c1">Phishing</span><span class="chip c3">About 1 minute</span></div>
 </div></header>
 <main class="wrap">
   <div class="card game" id="game"></div>
@@ -166,7 +166,7 @@ footer{text-align:center;color:var(--subtle);font-size:.85rem;padding:0 0 50px}
   ];
   var game=d.getElementById('game'),Q=[],idx=0,score=0,missed=[];
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-  function start(){Q=shuffle(M);idx=0;score=0;missed=[];show()}
+  function start(){var ph=shuffle(M.filter(function(x){return x.phish})),lg=shuffle(M.filter(function(x){return !x.phish})),np=Math.random()<.5?2:1;Q=shuffle(ph.slice(0,np).concat(lg.slice(0,3-np)));idx=0;score=0;missed=[];show()}
   function show(){
     var m=Q[idx];game.innerHTML='';
     var gh=el('div','gh');gh.appendChild(el('span',null,'Email '+(idx+1)+' of '+Q.length));gh.appendChild(el('span',null,'Score '+score));game.appendChild(gh);
@@ -201,9 +201,9 @@ footer{text-align:center;color:var(--subtle);font-size:.85rem;padding:0 0 50px}
     game.innerHTML='';
     var pct=Math.round(score/Q.length*100),fin=el('div','fin');
     var ring=el('div','ring');ring.style.background='conic-gradient(#4f46e5 '+pct+'%,rgba(120,130,160,.25) 0)';ring.appendChild(el('b',null,score+'/'+Q.length));fin.appendChild(ring);
-    var lvl=score===Q.length?['Sharp-eyed','You caught every one. Keep checking even when it looks fine.']:score>=6?['Good instincts','You spotted most of them. Review the ones you missed below.']:score>=4?['Getting there','A few slipped through. Slow down and check the sender and the link every time.']:['Slow down and check','Phishing works because people rush. The three habits below will help a lot.'];
+    var lvl=score===Q.length?['Sharp-eyed','You got all three. Keep checking even when it looks fine.']:score>=2?['Good instincts','You spotted most of them. Review the one you missed below.']:score>=1?['Getting there','A few slipped through. Slow down and check the sender and the link every time.']:['Slow down and check','Phishing works because people rush. The three habits below will help a lot.'];
     fin.appendChild(el('h2',null,lvl[0]));fin.appendChild(el('p',null,lvl[1]));
-    if(missed.length){fin.appendChild(el('p',null,'Emails you missed:'));var ul=el('ul','miss');missed.forEach(function(m){ul.appendChild(el('li',null,'\u201c'+m.subj+'\u201d was '+(m.phish?'phishing':'legitimate'))) });fin.appendChild(ul)}
+    if(missed.length){fin.appendChild(el('p',null,'Missed:'));var ul=el('ul','miss');missed.forEach(function(m){ul.appendChild(el('li',null,'\u201c'+m.subj+'\u201d was '+(m.phish?'phishing':'legitimate'))) });fin.appendChild(ul)}
     var hab=el('div','card box hab');hab.style.padding='18px 22px';hab.appendChild(el('h3',null,'Three habits that stop most phishing'));
     var hu=el('ul');['Check the sender\u2019s real address, not just the display name.','Hover over links before you click, and compare where they lead.','Be careful with urgency, secrecy and money. Confirm by another channel, like a call or chat.'].forEach(function(x){hu.appendChild(el('li',null,x))});hab.appendChild(hu);fin.appendChild(hab);
     var b1=el('button','nxt','Play again');b1.type='button';b1.onclick=start;fin.appendChild(b1);
