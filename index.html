@@ -255,7 +255,53 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 #egg.show{opacity:1;transform:translate(-50%,0)}
 #egg b{color:#4ade80;display:block;font-size:1rem;margin-bottom:4px}
 @media(hover:none){.btn:hover,.links-row a:hover,.focus:hover,.work:hover,.cert:hover,.cell:hover:not(.sel),.fd:hover,.qa button:hover,.qk button:hover{transform:none}}
-.cslink{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--indigo);transition:var(--tr)}.cslink:hover{transform:translateX(3px)}@media(hover:none){.cslink:hover{transform:none}}</style>
+.cslink{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--indigo);transition:var(--tr)}.cslink:hover{transform:translateX(3px)}@media(hover:none){.cslink:hover{transform:none}}.lab{padding:28px}
+.ltabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.lt{padding:9px 18px;border-radius:11px;border:1px solid var(--border);background:var(--solid);color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:var(--tr)}
+.lt.on{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff;border-color:transparent}
+.lead2{color:var(--muted);margin-bottom:20px;font-size:.98rem;max-width:720px}
+/* chain */
+.chain{display:flex;align-items:center;margin:8px 0 20px}
+.nd{flex:0 0 auto;min-width:108px;padding:14px 10px;border-radius:14px;border:1px solid var(--border);background:var(--solid);color:var(--text);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;text-align:center;transition:var(--tr)}
+.nd small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.66rem;color:var(--subtle);margin-bottom:3px}
+.nd:hover{transform:translateY(-3px)}
+.nd.sel{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+.nd.bad{border-color:#dc2626;background:rgba(220,38,38,.12);color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.nd.down{border-color:rgba(220,38,38,.55);opacity:.6}
+.cn{flex:1 1 20px;min-width:18px;height:3px;border-radius:3px;background:var(--border);position:relative;overflow:hidden;transition:background-color .3s var(--ease)}
+.cn::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;border-radius:3px;background:var(--grad);animation:pulse 2.2s linear infinite}
+.cn.red{background:rgba(220,38,38,.55)}.cn.red::after{display:none}
+@keyframes pulse{to{left:110%}}
+@keyframes pulsev{to{top:110%}}
+@media(max-width:900px){.chain{flex-direction:column;align-items:stretch}.nd{min-width:0}.cn{width:3px;height:26px;flex:0 0 26px;margin:0 auto}.cn::after{left:0;top:-30%;width:100%;height:30%;animation-name:pulsev}}
+.det{padding:18px 20px;border-radius:14px;background:var(--surface);border:1px dashed var(--border);min-height:96px;color:var(--muted)}
+.det h3{color:var(--text);font-size:1.1rem;margin-bottom:6px}
+.det .warn{margin-top:8px;color:#dc2626;font-weight:600;font-size:.92rem}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sbtn{padding:9px 18px;border-radius:11px;border:1px solid var(--border);background:var(--solid);color:var(--text);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:var(--tr)}
+.sbtn:hover{border-color:var(--indigo)}
+.sbtn.red{background:#dc2626;color:#fff;border-color:transparent}
+/* audit journey */
+.jr{display:flex;gap:6px;margin-bottom:10px}
+.jr button{flex:1;height:10px;border-radius:6px;border:0;background:var(--border);cursor:pointer;padding:0;transition:var(--tr)}
+.jr button.done{background:var(--indigo);opacity:.55}.jr button.on{background:var(--grad);opacity:1;transform:scaleY(1.5)}
+.jn{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--cyan);margin-bottom:8px}
+.art{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* before/after */
+.ba{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:30px;align-items:center}
+@media(max-width:860px){.ba{grid-template-columns:1fr}}
+.gridwrap{position:relative;max-width:420px;width:100%;margin:0 auto}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.g5 i{aspect-ratio:1;border-radius:8px;opacity:.9}
+.rd{position:absolute;left:0;top:0;width:11.5%;aspect-ratio:1;border-radius:50%;background:#0c1426;color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:600;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:transform .9s var(--ease);cursor:default}
+[data-theme="dark"] .rd{background:#fff;color:#0c1426;border-color:#0c1426}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.kp .card{padding:16px 18px}.kp small{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--subtle)}
+.kp b{display:block;font-family:"Space Grotesk";font-size:2.1rem;line-height:1.1}
+.rl{display:grid;gap:3px;font-size:.84rem;color:var(--muted);margin-top:14px;grid-template-columns:1fr 1fr}
+.rl span b{font-family:"JetBrains Mono",monospace;color:var(--text);margin-right:6px}
+.tag-i{display:inline-block;margin-top:12px;font-size:.78rem;color:var(--subtle);font-family:"JetBrains Mono",monospace}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -371,8 +417,42 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   </div>
   <p class="note">A quick guide, not the full standard. &ldquo;My focus&rdquo; marks the areas I work in day to day.</p>
 </div></section>
+<section id="lab"><div class="wrap">
+  <div class="eyebrow">// 06 lab</div>
+  <h2>GRC in <span class="grad">motion</span></h2>
+  <div class="card lab rv">
+    <div class="ltabs" id="ltabs"><button class="lt on" data-p="0" type="button">The control chain</button><button class="lt" data-p="1" type="button">An audit, step by step</button><button class="lt" data-p="2" type="button">Risks before and after</button></div>
+
+    <div class="lp" id="lp0">
+      <p class="lead2">Every requirement should trace down to proof. Click a link to see what it is, then try breaking one and watch what happens downstream.</p>
+      <div class="chain" id="chain"></div>
+      <div class="det" id="cdet"></div>
+      <div class="acts"><button class="sbtn red" id="brk" type="button">Break this link</button><button class="sbtn" id="rep" type="button">Repair everything</button></div>
+    </div>
+
+    <div class="lp" id="lp1" hidden>
+      <p class="lead2">What coordinating an audit looks like from the inside. Press play, or click any step.</p>
+      <div class="jr" id="jr"></div>
+      <div class="det" id="jdet"></div>
+      <div class="acts"><button class="sbtn" id="jplay" type="button">Play</button><button class="sbtn" id="jnext" type="button">Next step</button></div>
+    </div>
+
+    <div class="lp" id="lp2" hidden>
+      <p class="lead2">Eight sample risks on a 5&times;5 matrix. Apply the treatment plans and watch them move.</p>
+      <div class="ba">
+        <div class="gridwrap" id="gw"><div class="g5" id="g5"></div></div>
+        <div>
+          <div class="kp"><div class="card"><small>// high and critical</small><b id="kn">0</b></div><div class="card"><small>// average score</small><b id="ka">0</b></div></div>
+          <div class="acts" style="margin-top:0"><button class="sbtn" id="bbefore" type="button">Before treatment</button><button class="sbtn red" id="bafter" type="button" style="background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed)">Apply treatment plans</button></div>
+          <div class="rl" id="rl"></div>
+          <span class="tag-i">// illustrative example: made-up risks, not real data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
 <section id="work"><div class="wrap">
-  <div class="eyebrow">// 06 selected work</div>
+  <div class="eyebrow">// 07 selected work</div>
   <h2>Things I&rsquo;ve <span class="grad">delivered</span></h2>
   <div class="cards2">
     <div class="card work rv tilt"><div class="stat grad">Risk</div><div class="statl">// register &amp; annual cycle</div><h3>Cybersecurity risk assessment cycle</h3><p>Maintain the information security risk register, run the annual assessment cycle and track treatment plans to closure, with reporting to management.</p><div class="chips"><span class="chip c2">Risk register</span><span class="chip c2">Treatment plans</span></div><a class="cslink" href="case-risk-assessment.html">Read the case study &rarr;</a></div>
@@ -386,7 +466,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="eyebrow">// 07 experience</div>
+  <div class="eyebrow">// 08 experience</div>
   <h2>Experience &amp; <span class="grad">leadership</span></h2>
   <div class="tl">
     <div class="card job rv"><div class="when">Sep 2025 &ndash; present</div><h3>Cybersecurity GRC Specialist</h3><div class="org">Healthcare group &middot; Saudi Arabia &middot; Full time</div>
@@ -400,7 +480,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="certs"><div class="wrap">
-  <div class="eyebrow">// 08 learning</div>
+  <div class="eyebrow">// 09 learning</div>
   <h2>Certificates &amp; <span class="grad">training</span></h2>
   <div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div class="card cert rv"><div class="y">OCEG</div><h3>GRCP &mdash; GRC Professional</h3><p>Governance, risk and compliance integrated approach</p></div>
@@ -413,7 +493,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="eyebrow">// 09 skills</div>
+  <div class="eyebrow">// 10 skills</div>
   <h2>What I <span class="grad">bring</span></h2>
   <div class="skills">
     <div class="card rv"><h3>Technical</h3>
@@ -424,13 +504,13 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="check"><div class="wrap">
-  <div class="eyebrow">// 10 self-check</div>
+  <div class="eyebrow">// 11 self-check</div>
   <h2>How <span class="grad">audit-ready</span> are you?</h2>
   <div class="card qz rv" id="qz"></div>
   <p class="note">Eight quick questions. This is an informal self-check based on common good practice, not an audit or a certification.</p>
 </div></section>
 <section id="terminal"><div class="wrap">
-  <div class="eyebrow">// 11 terminal</div>
+  <div class="eyebrow">// 12 terminal</div>
   <h2>Ask my <span class="grad">terminal</span></h2>
   <div class="term rv">
     <div class="bar2"><i style="background:#ef4444"></i><i style="background:#eab308"></i><i style="background:#22c55e"></i><span>khalid@grc: ~</span></div>
@@ -441,7 +521,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 <section id="contact"><div class="wrap">
   <div class="card contact rv">
-    <div class="eyebrow">// 12 contact</div>
+    <div class="eyebrow">// 13 contact</div>
     <h2>Let&rsquo;s <span class="grad">talk</span></h2>
     <p>Working on a risk, compliance or audit challenge, or want to talk GRC? The best way to reach me is LinkedIn.</p>
     <div class="btns" style="justify-content:center">
@@ -674,6 +754,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
     ['Go to About','section',function(){go('about')}],
     ['Go to Playground (risk matrix)','section',function(){go('play')}],
     ['Go to Framework explorer','section',function(){go('frameworks')}],
+    ['Go to GRC in motion (lab)','section',function(){go('lab')}],
     ['Go to Selected work','section',function(){go('work')}],
     ['Go to Experience','section',function(){go('experience')}],
     ['Go to Certificates and training','section',function(){go('certs')}],
@@ -766,7 +847,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   ask();
 
   // ---- side dots ----
-  var secs=[['home','Top'],['about','About'],['play','Risk matrix'],['frameworks','Frameworks'],['work','Work'],['experience','Experience'],['certs','Learning'],['skills','Skills'],['check','Self-check'],['terminal','Terminal'],['contact','Contact']];
+  var secs=[['home','Top'],['about','About'],['play','Risk matrix'],['frameworks','Frameworks'],['lab','GRC in motion'],['work','Work'],['experience','Experience'],['certs','Learning'],['skills','Skills'],['check','Self-check'],['terminal','Terminal'],['contact','Contact']];
   var dots=d.getElementById('dots');
   secs.forEach(function(s){var a=d.createElement('a');a.href='#'+s[0];a.setAttribute('aria-label',s[1]);a.dataset.id=s[0];var sp=d.createElement('span');sp.textContent=s[1];a.appendChild(sp);dots.appendChild(a)});
   function mark(){var cur='home';secs.forEach(function(s){var e=d.getElementById(s[0]);if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=s[0]});
@@ -797,6 +878,98 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   // palette entry for the self-check
   var go=function(){var e=d.getElementById('check');if(e)e.scrollIntoView({behavior:SB()})};
   window.__goCheck=go;
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tabs
+  var tabs=d.querySelectorAll('.lt'),panels=[0,1,2].map(function(i){return d.getElementById('lp'+i)});
+  tabs.forEach(function(b){b.onclick=function(){var i=+b.dataset.p;tabs.forEach(function(x){x.classList.toggle('on',x===b)});panels.forEach(function(p,j){p.hidden=j!==i});if(i===2)place();if(i!==1)stopPlay()}});
+
+  // ---- 1. control chain ----
+  var N=[
+   ['Requirement','01','A rule that has to be met, such as a control in NCA ECC or a clause in ISO 27001.','Nothing is anchored to a requirement, so you cannot show what the rest of the chain is for.'],
+   ['Policy','02','A short, approved statement of what the organization commits to do.','Without an approved policy the controls have no mandate, and an auditor will raise it first.'],
+   ['Standard','03','The specific, measurable settings the policy requires, for example password or patching rules.','Teams set their own levels, so protection varies from one team to the next.'],
+   ['Procedure','04','Step-by-step instructions that people follow in daily work.','People improvise, and results depend on who happens to do the task.'],
+   ['Control','05','The safeguard that actually runs: a technical setting, a check or a routine.','The risk is not reduced. The paperwork is fine and the exposure is still there.'],
+   ['Evidence','06','Proof that the control ran: logs, approvals, reports and screenshots.','The control may work, but you cannot prove it, and an unproven control counts as a finding.'],
+   ['Audit','07','An independent check that follows the chain from the requirement down to the evidence.','Findings pile up, because the audit finds the broken link and everything after it.']
+  ];
+  var chain=d.getElementById('chain'),cdet=d.getElementById('cdet'),sel=0,broken=-1;
+  function drawChain(){
+    chain.innerHTML='';
+    N.forEach(function(n,i){
+      var b=el('button','nd'+(i===sel?' sel':'')+(i===broken?' bad':'')+(broken>-1&&i>broken?' down':''));b.type='button';
+      b.appendChild(el('small',null,n[1]));b.appendChild(d.createTextNode(n[0]));
+      b.style.transitionDelay=(broken>-1&&i>broken)?((i-broken)*110)+'ms':'0ms';
+      b.onclick=function(){sel=i;drawChain()};chain.appendChild(b);
+      if(i<N.length-1){var c=el('div','cn'+(broken>-1&&i>=broken?' red':''));c.style.transitionDelay=(broken>-1&&i>=broken)?((i-broken)*110)+'ms':'0ms';chain.appendChild(c)}
+    });
+    cdet.innerHTML='';
+    var h=el('h3',null,N[sel][0]);cdet.appendChild(h);cdet.appendChild(el('div',null,N[sel][2]));
+    if(broken>-1){var w=el('div','warn',broken===sel?('Broken. '+N[broken][3]):('Link "'+N[broken][0]+'" is broken. '+N[broken][3]));cdet.appendChild(w)}
+    d.getElementById('brk').textContent=broken===sel?'This link is broken':'Break this link';
+  }
+  d.getElementById('brk').onclick=function(){broken=sel;drawChain()};
+  d.getElementById('rep').onclick=function(){broken=-1;drawChain()};
+  drawChain();
+
+  // ---- 2. audit journey ----
+  var S=[
+   ['Scope and plan','Agree what the audit covers, the dates, and who the auditors will talk to.',['Audit plan','Contact list']],
+   ['Evidence request list','The auditors send a list of documents and proof they want to see.',['Request list','Owner per item']],
+   ['Collect evidence','Gather the proof from each team: policies, logs, approvals and reports.',['Evidence tracker','Shared folder']],
+   ['Review and clarify','Check every item before it goes out, and answer the auditors\u2019 questions quickly.',['Quality check','Q&A log']],
+   ['Findings','The auditors report where requirements are not fully met.',['Draft findings','Severity']],
+   ['Remediation plan','Agree an owner, an action and a date for every finding.',['Action plan','Owners and dates']],
+   ['Fix and re-test','Teams fix the gaps, and the fixes are checked with fresh evidence.',['Updated evidence','Re-test notes']],
+   ['Closure','Close each finding with proof and report the results to management.',['Closure report','Lessons learned']]
+  ];
+  var jr=d.getElementById('jr'),jdet=d.getElementById('jdet'),js=0,timer=null,playBtn=d.getElementById('jplay');
+  function drawJ(){
+    jr.innerHTML='';
+    S.forEach(function(s,i){var b=el('button',i===js?'on':(i<js?'done':''));b.type='button';b.setAttribute('aria-label','Step '+(i+1)+': '+s[0]);b.onclick=function(){stopPlay();js=i;drawJ()};jr.appendChild(b)});
+    jdet.innerHTML='';
+    jdet.appendChild(el('div','jn','step '+(js+1)+' / '+S.length));
+    jdet.appendChild(el('h3',null,S[js][0]));jdet.appendChild(el('div',null,S[js][1]));
+    var a=el('div','art');S[js][2].forEach(function(x){a.appendChild(el('span','chip c2',x))});jdet.appendChild(a);
+  }
+  function stopPlay(){if(timer){clearInterval(timer);timer=null}playBtn.textContent='Play'}
+  playBtn.onclick=function(){if(timer){stopPlay();return}playBtn.textContent='Pause';if(js>=S.length-1)js=-1;
+    var go=function(){js=(js+1)%S.length;drawJ();if(js===S.length-1)stopPlay()};go();timer=setInterval(go,2400)};
+  d.getElementById('jnext').onclick=function(){stopPlay();js=(js+1)%S.length;drawJ()};
+  drawJ();
+
+  // ---- 3. risks before and after ----
+  var R=[
+   ['R1','Ransomware outage',[4,5],[3,4]],['R2','Phishing-led account takeover',[5,4],[4,3]],['R3','Unsupported operating systems',[4,4],[2,3]],
+   ['R4','Vendor data breach',[3,5],[2,4]],['R5','Lost or stolen laptop',[3,3],[2,2]],['R6','Weak access reviews',[2,4],[1,3]],
+   ['R7','Missing audit evidence',[5,2],[3,2]],['R8','Untrained staff',[4,3],[3,1]]
+  ];
+  function band(s){return s<=4?'L1':s<=9?'L2':s<=16?'L3':'L4'}
+  var g5=d.getElementById('g5'),gw=d.getElementById('gw'),after=false,dots=[];
+  for(var im=5;im>=1;im--)for(var li=1;li<=5;li++){var c=el('i',band(li*im));g5.appendChild(c)}
+  R.forEach(function(r){var x=el('div','rd',r[0].replace('R',''));x.setAttribute('role','img');x.title=r[0]+': '+r[1];gw.appendChild(x);dots.push(x)});
+  var rl=d.getElementById('rl');R.forEach(function(r){var s=el('span');s.appendChild(el('b',null,r[0]));s.appendChild(d.createTextNode(r[1]));rl.appendChild(s)});
+  var offs={};
+  function place(){
+    var w=gw.clientWidth;if(!w)return;var cell=(w-16)/5+4;
+    dots.forEach(function(x,i){var p=after?R[i][3]:R[i][2],j=0;
+      x.style.transform='translate('+(((p[0]-1)*cell)+cell*.5-x.offsetWidth/2+j)+'px,'+(((5-p[1])*cell)+cell*.5-x.offsetHeight/2)+'px)';
+      x.title=R[i][0]+': '+R[i][1]+' (likelihood '+p[0]+', impact '+p[1]+', score '+(p[0]*p[1])+')'});
+    var sc=R.map(function(r){var p=after?r[3]:r[2];return p[0]*p[1]});
+    var hi=sc.filter(function(s){return s>9}).length,av=Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length*10)/10;
+    d.getElementById('kn').textContent=hi;d.getElementById('ka').textContent=av;
+    d.getElementById('bbefore').style.opacity=after?.6:1;d.getElementById('bafter').style.opacity=after?1:.75;
+  }
+  d.getElementById('bbefore').onclick=function(){after=false;place()};
+  d.getElementById('bafter').onclick=function(){after=true;place()};
+  addEventListener('resize',function(){if(!panels[2].hidden)place()});
+  window.__labPlace=place;
 })();
 </script>
 </body>
