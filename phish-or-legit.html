@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phish or Legit? A phishing awareness game | Khalid AlFauzan</title>
+<meta name="description" content="A short phishing awareness game: eight sample emails, spot which are phishing and which are legitimate.">
+<script>window.SB=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:rgba(255,255,255,.8);--solid:#fff;--text:#0c1426;--muted:#475268;--subtle:#6a768b;--border:rgba(15,23,42,.1);--cyan:#0b8aa8;--indigo:#4f46e5;--violet:#8b3df0;--teal:#0d9488;--amber:#b45309;
+--grad:linear-gradient(120deg,#0b8aa8 0%,#4f46e5 52%,#8b3df0 100%);--shadow:0 22px 50px -26px rgba(15,23,42,.28);--ease:cubic-bezier(.23,1,.32,1);
+--tr:transform .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease),opacity .25s var(--ease)}
+[data-theme="dark"]{--bg:#0a0f1d;--surface:rgba(18,26,46,.78);--solid:#121a2e;--text:#eaf0fb;--muted:#aab6cc;--subtle:#8593ab;--border:rgba(148,163,184,.18);--cyan:#22d3ee;--indigo:#818cf8;--violet:#c084fc;--teal:#2dd4bf;--amber:#fbbf24;
+--grad:linear-gradient(120deg,#22d3ee 0%,#818cf8 52%,#c084fc 100%);--shadow:0 22px 50px -26px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 8% -5%,rgba(11,138,168,.16),transparent 60%),radial-gradient(800px 500px at 100% 20%,rgba(139,61,240,.13),transparent 60%),linear-gradient(var(--border) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);z-index:100}
+.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 28px));z-index:50;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.bar .back{font-weight:600;font-size:.9rem;color:var(--muted);padding:6px 10px;border-radius:9px;transition:var(--tr)}
+.bar .back:hover{color:var(--text);background:var(--border)}
+.bar .sp{margin-left:auto}
+#theme{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--text);cursor:pointer;font-size:1rem}
+header.hd{padding:130px 0 40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--cyan);margin-bottom:12px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;margin-bottom:16px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{padding:4px 12px;border-radius:9px;font-size:.8rem;font-weight:500;border:1px solid var(--border);background:var(--solid);color:var(--muted)}
+.chip.c1{color:var(--violet);border-color:rgba(139,61,240,.35);background:rgba(139,61,240,.08)}
+.chip.c2{color:var(--cyan);border-color:rgba(11,138,168,.35);background:rgba(11,138,168,.08)}
+.chip.c3{color:var(--amber);border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.08)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:30px 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta .card{padding:16px 18px}.meta small{display:block;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--subtle);margin-bottom:4px}.meta b{font-size:.98rem}
+section{padding:34px 0}
+h2{font-size:1.7rem;margin-bottom:14px;padding-bottom:10px;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:4px;border-radius:4px;background:var(--grad)}
+p{color:var(--muted);margin-bottom:14px}
+p b,li b{color:var(--text)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{padding:20px 22px 20px 70px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700}
+.step h3{font-size:1.1rem;margin-bottom:4px}.step p{margin:0;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}.step{padding-left:64px}}
+.box{padding:22px 24px}.box h3{font-size:1.05rem;margin-bottom:10px}
+ul{padding-left:19px;color:var(--muted);display:grid;gap:6px;font-size:.96rem}
+.mx{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:260px;margin:6px 0 10px}
+.mx i{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:.78rem;font-family:"Space Grotesk"}
+.g{background:#16a34a}.y{background:#ca8a04}.o{background:#ea580c}.r{background:#dc2626}
+.note{padding:18px 22px;border-left:4px solid var(--amber);background:var(--surface);border-radius:12px;color:var(--muted);font-size:.95rem}
+.note b{color:var(--text)}
+.cta{text-align:center;padding:40px 26px;margin:34px 0 60px}
+.cta h2{padding:0}.cta h2::after{display:none}.cta p{max-width:480px;margin:0 auto 20px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;padding:12px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--solid);color:var(--text);transition:var(--tr)}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff;border-color:transparent}
+footer{text-align:center;color:var(--subtle);font-size:.85rem;padding:0 0 50px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(hover:none){.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.game{padding:26px;max-width:760px;margin:0 auto 60px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--subtle)}
+.gbar{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-bottom:18px}
+.gbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);transition:transform .4s var(--ease)}
+.scn{font-size:.86rem;color:var(--muted);margin-bottom:10px;font-style:italic}
+.mail{border:1px solid var(--border);border-radius:14px;background:var(--solid);overflow:hidden}
+.mh{padding:14px 18px;border-bottom:1px solid var(--border);font-size:.9rem}
+.mh .row{display:flex;gap:10px;margin-bottom:3px;flex-wrap:wrap}.mh .k{color:var(--subtle);min-width:58px;font-family:"JetBrains Mono",monospace;font-size:.76rem;padding-top:2px}
+.mh .v{color:var(--text);word-break:break-all}
+.mb{padding:16px 18px;font-size:.95rem;color:var(--text)}.mb p{color:var(--text);margin-bottom:10px}
+.lk{color:#2563eb;text-decoration:underline;cursor:pointer}
+[data-theme="dark"] .lk{color:#7aa7ff}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:9px;padding:6px 12px;font-size:.84rem;margin-top:4px;background:var(--surface)}
+.stb{padding:7px 18px;border-top:1px solid var(--border);font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--subtle);min-height:32px;background:var(--surface);word-break:break-all}
+.flag{background:rgba(220,38,38,.16);outline:2px solid rgba(220,38,38,.55);border-radius:4px}
+.good{background:rgba(22,163,74,.16);outline:2px solid rgba(22,163,74,.5);border-radius:4px}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cb{padding:14px;border-radius:13px;border:1px solid var(--border);background:var(--solid);color:var(--text);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:var(--tr)}
+.cb:hover{transform:translateY(-2px);border-color:var(--indigo)}
+.cb.p:hover{border-color:#dc2626}.cb.l:hover{border-color:#16a34a}
+@media(hover:none){.cb:hover{transform:none}}
+.vd{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--surface)}
+.vd h3{font-size:1.15rem;margin-bottom:8px}.vd.ok h3{color:#16a34a}.vd.no h3{color:#dc2626}
+.vd ul{margin:0 0 14px;font-size:.93rem}
+.nxt{padding:11px 22px;border-radius:12px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);cursor:pointer}
+.fin{text-align:center;padding:10px 0}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;margin:0 auto 16px}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--solid)}
+.ring b{position:relative;font-family:"Space Grotesk";font-size:2.2rem}
+.fin h2{padding:0}.fin h2::after{display:none}
+.hab{text-align:left;margin:18px auto 20px;max-width:520px}
+.miss{text-align:left;margin:0 auto 18px;max-width:560px;font-size:.92rem}
+.miss li{color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="bar"><a class="back" href="./">&larr; Back to portfolio</a><span class="sp"></span><button id="theme" aria-label="Toggle dark mode">&#9790;</button></div>
+
+<header class="hd"><div class="wrap">
+  <div class="eyebrow">// awareness game</div>
+  <h1>Phish or <span class="grad">Legit?</span></h1>
+  <p class="lead">Eight sample emails. Decide which are phishing and which are real, then see the clues you could have spotted. All names, companies and links here are made up.</p>
+  <div class="chips"><span class="chip c2">Security awareness</span><span class="chip c1">Phishing</span><span class="chip c3">About 3 minutes</span></div>
+</div></header>
+<main class="wrap">
+  <div class="card game" id="game"></div>
+</main>
+<footer>&copy; <span id="yr"></span> Khalid AlFauzan &middot; Cybersecurity GRC &middot; <a href="./" style="text-decoration:underline">Back to portfolio</a></footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+  var dark=saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  function set(x){dark=x;root.setAttribute('data-theme',x?'dark':'light');d.getElementById('theme').innerHTML=x?'&#9728;':'&#9790;';try{localStorage.setItem('theme',x?'dark':'light')}catch(e){}}
+  set(dark);d.getElementById('theme').onclick=function(){set(!dark)};
+  d.getElementById('yr').textContent=new Date().getFullYear();
+  function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+  // flags: keys of parts to highlight after the answer (addr, subj, link, att, b0, b1, b2)
+  var M=[
+   {phish:1,name:'IT Helpdesk',addr:'support@it-helpdesk-secure.com',subj:'Mailbox full: action required within 2 hours',
+    body:['Dear user,','Your mailbox has reached its limit and will be deleted in 2 hours. Verify your account now to keep your emails.'],
+    link:{t:'https://mail.company.com/verify',u:'http://company-mail-verify.top/login'},
+    flags:['addr','subj','b1','link'],
+    why:['The sender\u2019s domain is not your company\u2019s domain.','Fake urgency: a short deadline and a threat to delete your mail.','The link text looks safe, but it really goes to a different site.']},
+   {phish:0,name:'Sara Alharbi',addr:'sara.alharbi@company.com',subj:'Agenda for Thursday\u2019s vendor review',
+    scn:'Scenario: you are in the same team as Sara, and the vendor review is already in your calendar.',
+    body:['Hi,','I attached the agenda for Thursday. Please add your points before the meeting.','Thanks, Sara'],att:'vendor-review-agenda.docx',
+    flags:['addr','b1'],why:['The sender is a known colleague on the real company domain.','It matches something you were expecting, and there is no pressure or odd request.','When in doubt, you can still ask Sara in chat before opening it.']},
+   {phish:1,name:'CEO Office',addr:'ceo.office@company-mail.co',subj:'Urgent and confidential',
+    body:['Are you at your desk? I am in a meeting and cannot talk.','I need you to buy 5 gift cards for a client today. Reply with the codes and keep this between us. I will refund you.'],
+    flags:['addr','subj','b1'],why:['A senior name, a secret request and an unusual payment method: the classic \u201cCEO fraud\u201d pattern.','The sender\u2019s domain is similar to yours but not the same.','Real executives do not ask for gift-card codes. Check by phone or in person.']},
+   {phish:1,name:'Parcel Express',addr:'delivery@parcel-express-track.info',subj:'Delivery failed: pay a small fee to reschedule',
+    body:['We could not deliver your parcel today.','Pay a customs fee of 3 SAR within 24 hours or it will be returned.'],
+    link:{t:'Reschedule delivery',u:'https://pay-parcel-fee.example-pay.xyz/card'},
+    flags:['addr','b1','link'],why:['You may not be expecting any parcel, and unexpected delivery notices are a common bait.','A small fee is used to get your card details.','The link leads to an unrelated payment site, not the courier\u2019s own site.']},
+   {phish:0,name:'Harbor Bank',addr:'noreply@harborbank.com',subj:'Reset your password',
+    scn:'Scenario: a minute ago you clicked \u201cForgot password\u201d on the Harbor Bank website.',
+    body:['We received a request to reset your password.','Use the link below within 30 minutes. If you did not ask for this, ignore this email and your password will stay the same.'],
+    link:{t:'Reset my password',u:'https://www.harborbank.com/reset?token=8f3a1c'},
+    flags:['addr','b1','link'],why:['You started this action yourself, so the email is expected.','The link goes to the bank\u2019s real domain, and it does not ask for your password in the email.','It tells you what to do if you did not ask. Still, going to the bank\u2019s site by typing the address is the safest habit.']},
+   {phish:1,name:'CloudDocs',addr:'share@clouddocs-notify.net',subj:'Someone shared \u201cSalaries-2026.xlsx\u201d with you',
+    body:['A file was shared with you.','Sign in to view the document.'],
+    link:{t:'View document',u:'https://clouddocs.login-check.cc/auth?next=salaries'},
+    flags:['subj','addr','link'],why:['Curiosity bait: a file called \u201cSalaries\u201d from someone you do not know.','The domain is not the real service\u2019s domain.','The sign-in page the link opens is a fake that steals your password.']},
+   {phish:0,name:'People Team',addr:'people@company.com',subj:'Reminder: yearly security awareness training',
+    scn:'Scenario: your company runs this training every year, and you saw the announcement last week.',
+    body:['Please complete the yearly awareness course by 30 January.','You can find it in the learning portal.'],
+    link:{t:'learn.company.com/awareness',u:'https://learn.company.com/awareness'},
+    flags:['addr','link','b1'],why:['It has a deadline, but the sender, the link and the topic all match what you expected.','The link text and the real address are the same, on your company\u2019s domain.','A deadline alone does not make an email phishing. Look at everything together.']},
+   {phish:1,name:'Accounts',addr:'accounts@suppIier-payments.com',subj:'Invoice 8841: payment overdue',
+    body:['Please find the overdue invoice attached.','Open the attachment and confirm the bank details today.'],att:'Invoice_8841.html',
+    flags:['addr','att','b1'],why:['Look closely: \u201csuppIier\u201d uses a capital I instead of a lowercase l, a look-alike domain.','An invoice sent as an .html file is a red flag. Real invoices are usually PDFs.','Asking you to \u201cconfirm bank details\u201d is how payments get redirected to criminals.']}
+  ];
+  var game=d.getElementById('game'),Q=[],idx=0,score=0,missed=[];
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(){Q=shuffle(M);idx=0;score=0;missed=[];show()}
+  function show(){
+    var m=Q[idx];game.innerHTML='';
+    var gh=el('div','gh');gh.appendChild(el('span',null,'Email '+(idx+1)+' of '+Q.length));gh.appendChild(el('span',null,'Score '+score));game.appendChild(gh);
+    var bar=el('div','gbar'),bi=el('i');bi.style.transform='scaleX('+(idx/Q.length)+')';bar.appendChild(bi);game.appendChild(bar);
+    if(m.scn)game.appendChild(el('div','scn',m.scn));
+    var mail=el('div','mail'),mh=el('div','mh'),parts={};
+    function row(k,v,key){var r=el('div','row');r.appendChild(el('span','k',k));var s=el('span','v',v);r.appendChild(s);mh.appendChild(r);if(key)parts[key]=s}
+    row('From',m.name+' <'+m.addr+'>','addr');row('Subject',m.subj,'subj');mail.appendChild(mh);
+    var mb=el('div','mb');
+    m.body.forEach(function(t,i){var p=el('p',null,t);mb.appendChild(p);parts['b'+i]=p});
+    var stb=el('div','stb','Hover over (or tap) a link to see where it really goes.');
+    if(m.link){var p=el('p');var a=el('span','lk',m.link.t);a.tabIndex=0;
+      function showU(){stb.textContent='Link goes to: '+m.link.u}function clr(){stb.textContent='Hover over (or tap) a link to see where it really goes.'}
+      a.onmouseenter=showU;a.onfocus=showU;a.onclick=showU;a.onmouseleave=clr;a.onblur=clr;p.appendChild(a);mb.appendChild(p);parts.link=a}
+    if(m.att){var at=el('div','att','\ud83d\udcce '+m.att);mb.appendChild(at);parts.att=at}
+    mail.appendChild(mb);mail.appendChild(stb);game.appendChild(mail);
+    var ch=el('div','choose'),bp=el('button','cb p','Phishing'),bl=el('button','cb l','Legit');bp.type=bl.type='button';ch.appendChild(bp);ch.appendChild(bl);game.appendChild(ch);
+    function answer(sayPhish){
+      var ok=(sayPhish===!!m.phish);if(ok)score++;else missed.push(m);
+      ch.remove();
+      m.flags.forEach(function(k){if(parts[k])parts[k].classList.add(m.phish?'flag':'good')});
+      var vd=el('div','vd '+(ok?'ok':'no'));
+      vd.appendChild(el('h3',null,(ok?'Correct. ':'Not quite. ')+'This one is '+(m.phish?'phishing.':'legitimate.')));
+      var ul=el('ul');m.why.forEach(function(w){ul.appendChild(el('li',null,w))});vd.appendChild(ul);
+      var nx=el('button','nxt',idx<Q.length-1?'Next email':'See my result');nx.type='button';nx.onclick=function(){idx++;idx<Q.length?show():finish()};vd.appendChild(nx);
+      game.appendChild(vd);game.querySelector('.gh span:last-child').textContent='Score '+score;
+      nx.focus({preventScroll:true});
+    }
+    bp.onclick=function(){answer(true)};bl.onclick=function(){answer(false)};
+  }
+  function finish(){
+    game.innerHTML='';
+    var pct=Math.round(score/Q.length*100),fin=el('div','fin');
+    var ring=el('div','ring');ring.style.background='conic-gradient(#4f46e5 '+pct+'%,rgba(120,130,160,.25) 0)';ring.appendChild(el('b',null,score+'/'+Q.length));fin.appendChild(ring);
+    var lvl=score===Q.length?['Sharp-eyed','You caught every one. Keep checking even when it looks fine.']:score>=6?['Good instincts','You spotted most of them. Review the ones you missed below.']:score>=4?['Getting there','A few slipped through. Slow down and check the sender and the link every time.']:['Slow down and check','Phishing works because people rush. The three habits below will help a lot.'];
+    fin.appendChild(el('h2',null,lvl[0]));fin.appendChild(el('p',null,lvl[1]));
+    if(missed.length){fin.appendChild(el('p',null,'Emails you missed:'));var ul=el('ul','miss');missed.forEach(function(m){ul.appendChild(el('li',null,'\u201c'+m.subj+'\u201d was '+(m.phish?'phishing':'legitimate'))) });fin.appendChild(ul)}
+    var hab=el('div','card box hab');hab.style.padding='18px 22px';hab.appendChild(el('h3',null,'Three habits that stop most phishing'));
+    var hu=el('ul');['Check the sender\u2019s real address, not just the display name.','Hover over links before you click, and compare where they lead.','Be careful with urgency, secrecy and money. Confirm by another channel, like a call or chat.'].forEach(function(x){hu.appendChild(el('li',null,x))});hab.appendChild(hu);fin.appendChild(hab);
+    var b1=el('button','nxt','Play again');b1.type='button';b1.onclick=start;fin.appendChild(b1);
+    game.appendChild(fin);
+  }
+  start();
+})();
+</script>
+</body></html>
