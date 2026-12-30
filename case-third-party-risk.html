@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Third-party risk assessments | Khalid AlFauzan</title>
+<meta name="description" content="How I assess the security of vendors and suppliers: tier them, review the evidence, agree fixes, and keep monitoring after onboarding.">
+<script>window.SB=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:rgba(255,255,255,.8);--solid:#fff;--text:#0c1426;--muted:#475268;--subtle:#6a768b;--border:rgba(15,23,42,.1);--cyan:#0b8aa8;--indigo:#4f46e5;--violet:#8b3df0;--teal:#0d9488;--amber:#b45309;
+--grad:linear-gradient(120deg,#0b8aa8 0%,#4f46e5 52%,#8b3df0 100%);--shadow:0 22px 50px -26px rgba(15,23,42,.28);--ease:cubic-bezier(.23,1,.32,1);
+--tr:transform .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease),opacity .25s var(--ease)}
+[data-theme="dark"]{--bg:#0a0f1d;--surface:rgba(18,26,46,.78);--solid:#121a2e;--text:#eaf0fb;--muted:#aab6cc;--subtle:#8593ab;--border:rgba(148,163,184,.18);--cyan:#22d3ee;--indigo:#818cf8;--violet:#c084fc;--teal:#2dd4bf;--amber:#fbbf24;
+--grad:linear-gradient(120deg,#22d3ee 0%,#818cf8 52%,#c084fc 100%);--shadow:0 22px 50px -26px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 8% -5%,rgba(11,138,168,.16),transparent 60%),radial-gradient(800px 500px at 100% 20%,rgba(139,61,240,.13),transparent 60%),linear-gradient(var(--border) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);z-index:100}
+.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 28px));z-index:50;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.bar .back{font-weight:600;font-size:.9rem;color:var(--muted);padding:6px 10px;border-radius:9px;transition:var(--tr)}
+.bar .back:hover{color:var(--text);background:var(--border)}
+.bar .sp{margin-left:auto}
+#theme{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--text);cursor:pointer;font-size:1rem}
+header.hd{padding:130px 0 40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--cyan);margin-bottom:12px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;margin-bottom:16px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{padding:4px 12px;border-radius:9px;font-size:.8rem;font-weight:500;border:1px solid var(--border);background:var(--solid);color:var(--muted)}
+.chip.c1{color:var(--violet);border-color:rgba(139,61,240,.35);background:rgba(139,61,240,.08)}
+.chip.c2{color:var(--cyan);border-color:rgba(11,138,168,.35);background:rgba(11,138,168,.08)}
+.chip.c3{color:var(--amber);border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.08)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:30px 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta .card{padding:16px 18px}.meta small{display:block;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--subtle);margin-bottom:4px}.meta b{font-size:.98rem}
+section{padding:34px 0}
+h2{font-size:1.7rem;margin-bottom:14px;padding-bottom:10px;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:4px;border-radius:4px;background:var(--grad)}
+p{color:var(--muted);margin-bottom:14px}
+p b,li b{color:var(--text)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{padding:20px 22px 20px 70px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700}
+.step h3{font-size:1.1rem;margin-bottom:4px}.step p{margin:0;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}.step{padding-left:64px}}
+.box{padding:22px 24px}.box h3{font-size:1.05rem;margin-bottom:10px}
+ul{padding-left:19px;color:var(--muted);display:grid;gap:6px;font-size:.96rem}
+.mx{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:260px;margin:6px 0 10px}
+.mx i{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:.78rem;font-family:"Space Grotesk"}
+.g{background:#16a34a}.y{background:#ca8a04}.o{background:#ea580c}.r{background:#dc2626}
+.note{padding:18px 22px;border-left:4px solid var(--amber);background:var(--surface);border-radius:12px;color:var(--muted);font-size:.95rem}
+.note b{color:var(--text)}
+.cta{text-align:center;padding:40px 26px;margin:34px 0 60px}
+.cta h2{padding:0}.cta h2::after{display:none}.cta p{max-width:480px;margin:0 auto 20px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;padding:12px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--solid);color:var(--text);transition:var(--tr)}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff;border-color:transparent}
+footer{text-align:center;color:var(--subtle);font-size:.85rem;padding:0 0 50px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(hover:none){.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.tool{padding:24px}.tool h3{font-size:1.1rem;margin-bottom:12px}
+.q{padding:12px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.q:first-of-type{border-top:0}.q span{color:var(--text);font-size:.95rem;flex:1;min-width:220px}
+.yn{display:flex;gap:8px}.yn button{padding:7px 18px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--muted);font:inherit;font-weight:600;cursor:pointer;transition:var(--tr)}
+.yn button.on{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff;border-color:transparent}
+.res{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.res b.t{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-size:.8rem;margin-bottom:8px}
+.res p{margin:0;font-size:.94rem}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="bar"><a class="back" href="./">&larr; Back to portfolio</a><span class="sp"></span><button id="theme" aria-label="Toggle dark mode">&#9790;</button></div>
+
+<header class="hd"><div class="wrap">
+  <div class="eyebrow">// case study</div>
+  <h1>Assessing the security of <span class="grad">vendors and suppliers</span></h1>
+  <p class="lead">How I decide which vendors need a deep review, what evidence to ask for, and how to keep checking after the contract is signed.</p>
+  <div class="chips"><span class="chip c2">Vendor risk</span><span class="chip c2">Onboarding reviews</span><span class="chip c1">NCA ECC</span><span class="chip c1">ISO 27001</span><span class="chip c3">Ongoing monitoring</span></div>
+  <div class="meta">
+    <div class="card"><small>// my role</small><b>Cybersecurity GRC Specialist</b></div>
+    <div class="card"><small>// scope</small><b>Vendors and suppliers who touch data or systems</b></div>
+    <div class="card"><small>// status</small><b>Process in place, monitoring ongoing</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="rv"><h2>The problem</h2>
+  <p>Every vendor with access to your data or systems extends your attack surface, and you inherit their weaknesses. Yet a full security review of every supplier is slow and doesn&rsquo;t scale, and a review that happens only once, at onboarding, goes out of date within a year.</p>
+  <p>The goal was a process that is <b>proportionate</b> (deep reviews where the risk is high, light ones where it is low) and <b>continuous</b> (checked again, not just approved once).</p>
+</section>
+
+<section class="rv"><h2>How I approached it</h2>
+  <div class="steps">
+    <div class="card step"><h3>Tier the vendor</h3><p>Before any review, work out how much risk the vendor represents: what data they handle, how they connect to our systems, and how much we depend on them. That sets the depth of the review.</p></div>
+    <div class="card step"><h3>Ask for evidence</h3><p>Send a security questionnaire sized to the tier, and ask for proof where it matters, such as policies, certifications or audit reports, instead of accepting yes/no answers alone.</p></div>
+    <div class="card step"><h3>Review and score</h3><p>Check the answers against the controls that matter for the service, note gaps, and rate the vendor&rsquo;s overall risk.</p></div>
+    <div class="card step"><h3>Agree the fixes</h3><p>Discuss the gaps with the vendor and the business owner. Each gap gets an owner on the vendor side and a date, and the decision is recorded: approve, approve with conditions, or decline.</p></div>
+    <div class="card step"><h3>Keep monitoring</h3><p>Re-assess vendors on a schedule based on their tier, follow up open gaps, and review again when the service, the data or the contract changes.</p></div>
+  </div>
+</section>
+
+<section class="rv"><h2>Try the tiering step</h2>
+  <p>This is the question that decides how deep a review goes. Answer for an imaginary vendor and see the result.</p>
+  <div class="card tool" id="tool"><h3>Which tier is this vendor?</h3>
+    <div class="q"><span>Does the vendor handle sensitive or personal data?</span><div class="yn" data-k="0"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+    <div class="q"><span>Does the vendor connect to our network or systems?</span><div class="yn" data-k="1"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+    <div class="q"><span>Would an outage at the vendor stop a critical service?</span><div class="yn" data-k="2"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+    <div class="res" id="res"><p>Answer the three questions above.</p></div>
+  </div>
+  <p style="font-size:.85rem;margin-top:10px">A simplified illustration. Real tiering uses more factors, and every organization sets its own thresholds.</p>
+</section>
+
+<section class="rv"><h2>Where it fits in the standards</h2>
+  <div class="two">
+    <div class="card box"><h3>NCA ECC</h3><p style="margin:0;font-size:.95rem">Covers third-party and cloud computing cybersecurity as its own domain, so supplier reviews are part of compliance, not an extra.</p></div>
+    <div class="card box"><h3>ISO 27001:2022</h3><p style="margin:0;font-size:.95rem">Controls A.5.19 to A.5.23 deal with supplier relationships: agreements, the supply chain, monitoring supplier services, and cloud services.</p></div>
+  </div>
+</section>
+
+<section class="rv"><h2>What I learned</h2>
+  <ul>
+    <li><b>Tier first, review second.</b> Treating every vendor the same wastes time on low-risk ones and shortchanges the critical ones.</li>
+    <li><b>Evidence beats promises.</b> A questionnaire full of &ldquo;yes&rdquo; answers tells you little. A policy or a report you can read tells you more.</li>
+    <li><b>Every gap needs an owner and a date.</b> A finding the vendor doesn&rsquo;t own doesn&rsquo;t get fixed.</li>
+    <li><b>Approval is the start, not the end.</b> Vendors change, so the monitoring is where the risk is actually managed.</li>
+  </ul>
+</section>
+
+<section class="rv"><h2>What I can and can&rsquo;t show</h2>
+  <p class="note"><b>Kept general on purpose.</b> Vendor names, their answers, the scores and the decisions are confidential, so I describe the method only. The questionnaire and results stay private.</p>
+</section>
+
+<div class="card cta rv"><h2>Working on <span class="grad">vendor risk</span>?</h2><p>If you are building a vendor review process or preparing for a supplier audit, I&rsquo;m happy to compare notes on LinkedIn.</p>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/khalid-alfauzan-a98272231/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="case-risk-assessment.html">Read the risk assessment case study</a></div></div>
+</main>
+<footer>&copy; <span id="yr"></span> Khalid AlFauzan &middot; Cybersecurity GRC</footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+  var dark=saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  function set(x){dark=x;root.setAttribute('data-theme',x?'dark':'light');d.getElementById('theme').innerHTML=x?'&#9728;':'&#9790;';try{localStorage.setItem('theme',x?'dark':'light')}catch(e){}}
+  set(dark);d.getElementById('theme').onclick=function(){set(!dark)};
+  d.getElementById('yr').textContent=new Date().getFullYear();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  d.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+  addEventListener('scroll',function(){var h=root.scrollHeight-innerHeight;d.getElementById('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+  // tiering tool
+  var a=[null,null,null],res=d.getElementById('res');
+  var T=[['Tier 3: light review','#16a34a','Low inherent risk. A short questionnaire and a check of basic security documents is usually enough. Re-check every couple of years or when something changes.'],
+         ['Tier 2: standard review','#ca8a04','Moderate risk. Full questionnaire with key evidence, a recorded decision, and a yearly re-check.'],
+         ['Tier 1: in-depth review','#dc2626','High risk. Detailed questionnaire, supporting evidence or audit reports, security terms in the contract, and closer, more frequent monitoring.']];
+  function show(){
+    res.innerHTML='';
+    if(a.indexOf(null)>-1){var p0=d.createElement('p');p0.textContent='Answer the three questions above.';res.appendChild(p0);return}
+    var n=a.reduce(function(x,y){return x+y},0),i=n===0?0:n===1?1:2;
+    var b=d.createElement('b');b.className='t';b.style.background=T[i][1];b.textContent=T[i][0];
+    var p=d.createElement('p');p.textContent=T[i][2];
+    res.appendChild(b);res.appendChild(p);
+  }
+  d.querySelectorAll('.yn').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){a[+g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show()}})});
+})();
+</script>
+</body></html>
