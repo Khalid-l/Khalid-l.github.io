@@ -322,7 +322,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 .pbar{height:9px;border-radius:9px;background:var(--border);overflow:hidden;margin:10px 0 6px}
 .pbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);border-radius:9px;transition:transform 1.2s var(--ease)}
 .pt{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted)}
-.phishbn{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:18px;transition:var(--tr)}.phishbn:hover{transform:translateY(-3px);border-color:var(--indigo)}.phishbn .pi{width:44px;height:44px;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.3rem;flex:0 0 auto}.phishbn b{display:block;font-family:"Space Grotesk";font-size:1.1rem}.phishbn small{color:var(--muted);font-size:.9rem}.phishbn .pa{margin-left:auto;font-size:1.3rem;color:var(--indigo)}@media(hover:none){.phishbn:hover{transform:none}}</style>
+.phishbn{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:18px;transition:var(--tr)}.phishbn:hover{transform:translateY(-3px);border-color:var(--indigo)}.phishbn .pi{width:44px;height:44px;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.3rem;flex:0 0 auto}.phishbn b{display:block;font-family:"Space Grotesk";font-size:1.1rem}.phishbn small{color:var(--muted);font-size:.9rem}.phishbn .pa{margin-left:auto;font-size:1.3rem;color:var(--indigo)}@media(hover:none){.phishbn:hover{transform:none}}.lg{position:absolute;top:14px;right:14px;height:30px;min-width:30px;padding:4px 8px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--border);background:#fff}.lg img{height:20px;width:auto;max-width:90px;display:block}.lg.mono{background:var(--solid);color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.04em}.cc.feat .lg{position:static;order:3;margin-left:auto;flex:0 0 auto;height:38px}.cc.feat .lg img{height:24px}@media(max-width:620px){.cc.feat .lg{order:0;margin-left:0}}</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -506,7 +506,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   <h2>Certifications &amp; <span class="grad">training</span></h2>
   <div class="ftabs" id="cf2"></div>
   <div class="cgrid" id="cgrid"></div>
-  <p class="note">Icons show the field each course belongs to. &ldquo;Attendance&rdquo; means a certificate of attendance, not an exam.</p>
+  <p class="note">Icons show the field each course belongs to, and the badge shows who issued it. Logos belong to their owners and are used only to show where a credential was earned. &ldquo;Attendance&rdquo; means a certificate of attendance, not an exam.</p>
 </div></section>
 
 <section id="skills"><div class="wrap">
@@ -1023,14 +1023,20 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
    {g:'rec',i:'game',t:'Unity Game Challenge',s:'Certificate of appreciation \u00b7 Tuwaiq Academy',m:['Mar 2025']},
    {g:'rec',i:'award',t:'Unity Assistant Trainer',s:'Certificate of appreciation \u00b7 Tuwaiq Academy',m:['May 2025']}
   ];
-  var G=[['all','All'],['sec','Security & GRC'],['data','Data & development'],['ai','AI'],['life','Safety & languages'],['rec','Recognition']];
+  var HAVE={oceg:['img/oceg.svg','#0f172a'],isc2:['img/isc2.svg','#ffffff'],ef:['img/ef.svg','#ffffff']};
+  var MONO={tuwaiq:'TUWAIQ',satr:'SATR',tvtc:'TVTC'};
+  function logoKey(s){if(/OCEG/.test(s))return'oceg';if(/ISC2/.test(s))return'isc2';if(/EF Academy/.test(s))return'ef';if(/Satr/.test(s))return'satr';if(/TVTC/.test(s))return'tvtc';if(/Tuwaiq/.test(s))return'tuwaiq';return null}
+  function logo(s){var k=logoKey(s);if(!k)return null;var box=el('div','lg');box.title=s.split(' \u00b7 ')[0];
+    if(HAVE[k]){var im=d.createElement('img');im.src=HAVE[k][0];im.alt=k.toUpperCase()+' logo';im.loading='lazy';box.style.background=HAVE[k][1];box.appendChild(im)}
+    else{box.className='lg mono';box.textContent=MONO[k]}
+    return box}  var G=[['all','All'],['sec','Security & GRC'],['data','Data & development'],['ai','AI'],['life','Safety & languages'],['rec','Recognition']];
   var tabs=d.getElementById('cf2'),grid=d.getElementById('cgrid'),cur='all';
   function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function draw(){
     grid.innerHTML='';
     C.filter(function(c){return cur==='all'||c.g===cur}).forEach(function(c){
       var card=el('div','card cc'+(c.feat?' feat':''));
-      var ic=el('div','ci');ic.appendChild(icon(c.i));card.appendChild(ic);
+      var ic=el('div','ci');ic.appendChild(icon(c.i));card.appendChild(ic);var lgo=logo(c.s);if(lgo)card.appendChild(lgo);
       var body=el('div',c.feat?'prg':null);
       body.appendChild(el('h3',null,c.t));body.appendChild(el('div','is',c.s));
       if(c.feat){
