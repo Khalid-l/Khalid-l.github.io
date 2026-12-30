@@ -225,6 +225,34 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 .fdet{padding:18px 20px;border-radius:14px;background:var(--surface);border:1px dashed var(--border-strong,var(--border));color:var(--muted);min-height:92px}
 .fdet h3{color:var(--text);font-size:1.12rem;margin-bottom:6px}
 .fdet .w{margin-top:8px;color:var(--text);font-size:.92rem}
+.qz{padding:30px;max-width:760px;margin:0 auto}
+.qbar{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-bottom:8px}
+.qbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+.qcount{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--subtle);margin-bottom:16px}
+.qq{font-family:"Space Grotesk";font-size:1.4rem;line-height:1.3;margin-bottom:22px;min-height:3.4em}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.qa{grid-template-columns:1fr}}
+.qa button{padding:14px;border-radius:13px;border:1px solid var(--border);background:var(--solid);color:var(--text);font:inherit;font-weight:600;cursor:pointer;transition:.18s}
+.qa button:hover{border-color:var(--indigo);transform:translateY(-2px)}
+.qr{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+@media(max-width:560px){.qr{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--solid)}
+.ring b{position:relative;font-family:"Space Grotesk";font-size:2.1rem}
+.qr h3{font-size:1.5rem;margin-bottom:6px}.qr p{color:var(--muted)}
+.todo{margin-top:16px;padding-left:18px;color:var(--muted);font-size:.93rem;display:grid;gap:5px;text-align:left}
+.todo b{color:var(--text)}
+.again{margin-top:18px}
+#dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:11px}
+#dots a{width:10px;height:10px;border-radius:50%;border:2px solid var(--subtle);position:relative;transition:.2s;opacity:.7}
+#dots a:hover,#dots a.on{background:var(--indigo);border-color:var(--indigo);opacity:1;transform:scale(1.25)}
+#dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--solid);color:var(--text);border:1px solid var(--border);padding:3px 10px;border-radius:8px;font-size:.74rem;font-family:"JetBrains Mono",monospace;opacity:0;pointer-events:none;transition:.2s}
+#dots a:hover span{opacity:1}
+@media(max-width:1100px){#dots{display:none}}
+#cf{position:fixed;inset:0;z-index:300;pointer-events:none}
+#egg{position:fixed;left:50%;top:22%;transform:translate(-50%,-20px);z-index:310;background:#0b1020;color:#d6e2ff;border:1px solid rgba(148,163,184,.3);border-radius:16px;padding:18px 26px;font-family:"JetBrains Mono",monospace;font-size:.88rem;opacity:0;pointer-events:none;transition:.4s;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);text-align:center}
+#egg.show{opacity:1;transform:translate(-50%,0)}
+#egg b{color:#4ade80;display:block;font-size:1rem;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -393,8 +421,14 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   </div>
 </div></section>
 
+<section id="check"><div class="wrap">
+  <div class="eyebrow">// 10 self-check</div>
+  <h2>How <span class="grad">audit-ready</span> are you?</h2>
+  <div class="card qz rv" id="qz"></div>
+  <p class="note">Eight quick questions. This is an informal self-check based on common good practice, not an audit or a certification.</p>
+</div></section>
 <section id="terminal"><div class="wrap">
-  <div class="eyebrow">// 10 terminal</div>
+  <div class="eyebrow">// 11 terminal</div>
   <h2>Ask my <span class="grad">terminal</span></h2>
   <div class="term rv">
     <div class="bar2"><i style="background:#ef4444"></i><i style="background:#eab308"></i><i style="background:#22c55e"></i><span>khalid@grc: ~</span></div>
@@ -405,7 +439,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 <section id="contact"><div class="wrap">
   <div class="card contact rv">
-    <div class="eyebrow">// 11 contact</div>
+    <div class="eyebrow">// 12 contact</div>
     <h2>Let&rsquo;s <span class="grad">talk</span></h2>
     <p>Working on a risk, compliance or audit challenge, or want to talk GRC? The best way to reach me is LinkedIn.</p>
     <div class="btns" style="justify-content:center">
@@ -416,6 +450,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <footer><div class="wrap">&copy; <span id="yr"></span> Khalid AlFauzan &middot; Cybersecurity GRC</div></footer>
+<div id="dots" role="navigation" aria-label="Sections"></div><canvas id="cf"></canvas><div id="egg"><b>ACCESS GRANTED</b>Easter egg found. Risk accepted.</div>
 <div id="pal" aria-hidden="true"><div class="pbox" role="dialog" aria-label="Command palette"><input id="pin" type="text" placeholder="Jump to a section or run an action..." autocomplete="off" spellcheck="false"><div class="plist" id="plist"></div><div class="phint">&uarr;&darr; move &middot; Enter select &middot; Esc close</div></div></div><button id="top" aria-label="Back to top">&uarr;</button>
 
 <script>
@@ -639,6 +674,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
     ['Go to Selected work','section',function(){go('work')}],
     ['Go to Experience','section',function(){go('experience')}],
     ['Go to Certificates and training','section',function(){go('certs')}],
+    ['Go to Audit-readiness self-check','section',function(){window.__goCheck&&window.__goCheck()}],
     ['Go to Terminal','section',function(){go('terminal');setTimeout(function(){var i=d.getElementById('tin');if(i)i.focus({preventScroll:true})},700)}],
     ['Go to Contact','section',function(){go('contact')}],
     ['Toggle dark / light mode','action',function(){d.getElementById('theme').click()}],
@@ -676,6 +712,86 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closeP():openP()}
     else if(e.key==='Escape')closeP();
   });
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  // ---- audit readiness check ----
+  var Q=[
+   ['Do you have an approved, up-to-date information security policy?','Review and approve the policy, and set a yearly review date.'],
+   ['Do you keep a risk register and review it at least once a year?','Start a risk register and schedule a yearly assessment cycle.'],
+   ['Does every major risk and control have a named owner?','Assign an owner to each major risk and control.'],
+   ['Can you produce evidence for your key controls quickly (logs, approvals, reports)?','Keep an evidence tracker so each control has proof ready to show.'],
+   ['Do you track audit findings with owners and due dates until they are closed?','Log every finding with an owner and a due date, and follow up weekly.'],
+   ['Do staff receive security awareness training at least once a year?','Run a yearly awareness program and keep completion records.'],
+   ['Do you assess vendors for security before and after onboarding?','Add a vendor security review to onboarding, and re-check key vendors.'],
+   ['Does management receive regular reports on cyber risk?','Send management a short monthly or quarterly view of top risks and open findings.']
+  ];
+  var qz=d.getElementById('qz'),step=0,ans=[];
+  function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function ask(){
+    qz.innerHTML='';
+    var bar=el('div','qbar'),i=el('i');i.style.width=(step/Q.length*100)+'%';bar.appendChild(i);
+    qz.appendChild(bar);qz.appendChild(el('div','qcount','Question '+(step+1)+' of '+Q.length));
+    qz.appendChild(el('div','qq',Q[step][0]));
+    var a=el('div','qa');
+    [['Yes',2],['Partly',1],['No',0]].forEach(function(o){var b=el('button',null,o[0]);b.type='button';b.onclick=function(){ans[step]=o[1];step++;step<Q.length?ask():result()};a.appendChild(b)});
+    qz.appendChild(a);
+  }
+  function result(){
+    var s=ans.reduce(function(x,y){return x+y},0),max=Q.length*2,pct=Math.round(s/max*100);
+    var lvl=s>=14?['Audit-ready','Your basics are in good shape. Keep the evidence and follow-up habits going.']:s>=11?['Nearly there','A few gaps left. Closing them now will make an audit much smoother.']:s>=6?['Getting there','You have a start, but several areas need work before an audit.']:['Early stage','Plenty of room to improve, and the good news is that the first steps are simple.'];
+    qz.innerHTML='';
+    var wrap=el('div','qr'),ring=el('div','ring');ring.style.background='conic-gradient(#4f46e5 '+pct+'%,rgba(120,130,160,.25) 0)';
+    ring.appendChild(el('b',null,s+'/'+max));
+    var right=el('div');right.appendChild(el('h3',null,lvl[0]));right.appendChild(el('p',null,lvl[1]));
+    var weak=[];ans.forEach(function(v,i){if(v<2)weak.push([i,v])});
+    weak.sort(function(a,b){return a[1]-b[1]});
+    if(weak.length){
+      right.appendChild(el('p',null,'Focus first:'));
+      var ul=el('ul','todo');
+      weak.slice(0,3).forEach(function(w){var li=el('li');var b=el('b',null,Q[w[0]][0].replace(/\?$/,'')+': ');li.appendChild(b);li.appendChild(d.createTextNode(Q[w[0]][1]));ul.appendChild(li)});
+      right.appendChild(ul);
+    }
+    var again=el('button','btn again','Start again');again.type='button';again.onclick=function(){step=0;ans=[];ask()};
+    right.appendChild(again);
+    wrap.appendChild(ring);wrap.appendChild(right);qz.appendChild(wrap);
+  }
+  ask();
+
+  // ---- side dots ----
+  var secs=[['home','Top'],['about','About'],['play','Risk matrix'],['frameworks','Frameworks'],['work','Work'],['experience','Experience'],['certs','Learning'],['skills','Skills'],['check','Self-check'],['terminal','Terminal'],['contact','Contact']];
+  var dots=d.getElementById('dots');
+  secs.forEach(function(s){var a=d.createElement('a');a.href='#'+s[0];a.setAttribute('aria-label',s[1]);a.dataset.id=s[0];var sp=d.createElement('span');sp.textContent=s[1];a.appendChild(sp);dots.appendChild(a)});
+  function mark(){var cur='home';secs.forEach(function(s){var e=d.getElementById(s[0]);if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=s[0]});
+    dots.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.dataset.id===cur)})}
+  addEventListener('scroll',mark,{passive:true});mark();
+
+  // ---- easter egg (Konami code) ----
+  var code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],pos=0;
+  function confetti(){
+    var c=d.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+    var cols=['#0b8aa8','#4f46e5','#8b3df0','#16a34a','#ca8a04','#db2777'],ps=[];
+    for(var i=0;i<150;i++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});
+    var t0=performance.now();
+    (function f(now){
+      x.clearRect(0,0,c.width,c.height);
+      ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});
+      if(now-t0<3800)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);
+    })(t0);
+  }
+  d.addEventListener('keydown',function(e){
+    var k=e.key.length===1?e.key.toLowerCase():e.key;
+    var tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+    pos=(k===code[pos])?pos+1:(k===code[0]?1:0);
+    if(pos===code.length){pos=0;var g=d.getElementById('egg');g.classList.add('show');setTimeout(function(){g.classList.remove('show')},3600);
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti()}
+  });
+
+  // palette entry for the self-check
+  var go=function(){var e=d.getElementById('check');if(e)e.scrollIntoView({behavior:'smooth'})};
+  window.__goCheck=go;
 })();
 </script>
 </body>
