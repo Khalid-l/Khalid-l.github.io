@@ -322,7 +322,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 .pbar{height:9px;border-radius:9px;background:var(--border);overflow:hidden;margin:10px 0 6px}
 .pbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);border-radius:9px;transition:transform 1.2s var(--ease)}
 .pt{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted)}
-</style>
+.phishbn{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:18px;transition:var(--tr)}.phishbn:hover{transform:translateY(-3px);border-color:var(--indigo)}.phishbn .pi{width:44px;height:44px;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.3rem;flex:0 0 auto}.phishbn b{display:block;font-family:"Space Grotesk";font-size:1.1rem}.phishbn small{color:var(--muted);font-size:.9rem}.phishbn .pa{margin-left:auto;font-size:1.3rem;color:var(--indigo)}@media(hover:none){.phishbn:hover{transform:none}}</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -471,6 +471,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
       </div>
     </div>
   </div>
+  <a class="phishbn card rv" href="phish-or-legit.html"><span class="pi">&#9993;</span><span><b>Play: Phish or Legit?</b><small>Eight sample emails. Can you tell the phishing from the real ones?</small></span><span class="pa">&rarr;</span></a>
 </div></section>
 <section id="work"><div class="wrap">
   <div class="eyebrow">// 07 selected work</div>
@@ -777,6 +778,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
     ['Go to Audit-readiness self-check','section',function(){window.__goCheck&&window.__goCheck()}],
     ['Open case study: risk assessment cycle','link',function(){location.href='case-risk-assessment.html'}],
     ['Open case study: third-party risk','link',function(){location.href='case-third-party-risk.html'}],
+    ['Play: Phish or Legit?','link',function(){location.href='phish-or-legit.html'}],
     ['Go to Terminal','section',function(){go('terminal');setTimeout(function(){var i=d.getElementById('tin');if(i)i.focus({preventScroll:true})},700)}],
     ['Go to Contact','section',function(){go('contact')}],
     ['Toggle dark / light mode','action',function(){d.getElementById('theme').click()}],
