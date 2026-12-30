@@ -198,6 +198,33 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 .qk{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .qk button{font-family:"JetBrains Mono",monospace;font-size:.78rem;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--solid);color:var(--muted);cursor:pointer;transition:.2s}
 .qk button:hover{border-color:var(--indigo);color:var(--text)}
+.kbd{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--muted);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:.74rem}
+.kbd:hover{border-color:var(--indigo);color:var(--text)}
+@media(max-width:880px){.kbd{display:none}}
+#pal{position:fixed;inset:0;z-index:200;background:rgba(8,12,24,.55);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+#pal.open{display:flex}
+.pbox{width:min(560px,92vw);background:var(--solid);border:1px solid var(--border);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden}
+.pbox input{width:100%;padding:18px 20px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:1.02rem;border-bottom:1px solid var(--border)}
+.plist{max-height:340px;overflow:auto;padding:8px}
+.pitem{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;color:var(--muted);font-size:.95rem}
+.pitem small{font-family:"JetBrains Mono",monospace;color:var(--subtle);font-size:.72rem;align-self:center}
+.pitem.on{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff}
+.pitem.on small{color:rgba(255,255,255,.8)}
+.phint{padding:9px 16px;font-size:.74rem;color:var(--subtle);border-top:1px solid var(--border);font-family:"JetBrains Mono",monospace}
+.fx{padding:28px}
+.tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:11px;border:1px solid var(--border);background:var(--solid);color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:.2s}
+.tab.on{background:linear-gradient(120deg,#0e7490,#4f46e5 55%,#7c3aed);color:#fff;border-color:transparent}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.fd{padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--solid);cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:.2s;position:relative}
+.fd:hover{transform:translateY(-3px);border-color:var(--indigo)}
+.fd.on{border-color:var(--indigo);box-shadow:0 0 0 2px rgba(79,70,229,.25)}
+.fd .n{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--cyan)}
+.fd b{display:block;font-family:"Space Grotesk";font-size:1.02rem;margin-top:4px;line-height:1.25}
+.fd .me{position:absolute;top:10px;right:10px;font-size:.66rem;font-family:"JetBrains Mono",monospace;padding:2px 8px;border-radius:99px;background:rgba(79,70,229,.12);color:var(--indigo)}
+.fdet{padding:18px 20px;border-radius:14px;background:var(--surface);border:1px dashed var(--border-strong,var(--border));color:var(--muted);min-height:92px}
+.fdet h3{color:var(--text);font-size:1.12rem;margin-bottom:6px}
+.fdet .w{margin-top:8px;color:var(--text);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -206,9 +233,10 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 <nav>
   <a href="#home" class="logo"><span class="mark">KA</span>Khalid AlFauzan</a>
   <div class="links" id="links">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#play">Playground</a>
+    <a href="#about">About</a><a href="#play">Playground</a><a href="#frameworks">Frameworks</a><a href="#work">Work</a>
     <a href="#experience">Experience</a><a href="#certs">Learning</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
   </div>
+  <button class="kbd" id="palbtn" type="button" aria-label="Open command palette">Ctrl K</button>
   <button id="theme" aria-label="Toggle dark mode">&#9790;</button>
   <button id="burger" aria-label="Menu">&#9776;</button>
 </nav>
@@ -301,8 +329,18 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   </div>
   <p class="note">Likelihood &times; impact on a 5&times;5 matrix. Click any cell. The bands and actions are a common starting point, and every organization sets its own risk appetite.</p>
 </div></section>
+<section id="frameworks"><div class="wrap">
+  <div class="eyebrow">// 05 framework explorer</div>
+  <h2>The standards I <span class="grad">work with</span></h2>
+  <div class="card fx rv">
+    <div class="tabs" id="ftabs"><button class="tab on" data-k="ecc" type="button">NCA ECC</button><button class="tab" data-k="iso" type="button">ISO 27001:2022</button></div>
+    <div class="fgrid" id="fgrid"></div>
+    <div class="fdet" id="fdet"></div>
+  </div>
+  <p class="note">A quick guide, not the full standard. &ldquo;My focus&rdquo; marks the areas I work in day to day.</p>
+</div></section>
 <section id="work"><div class="wrap">
-  <div class="eyebrow">// 05 selected work</div>
+  <div class="eyebrow">// 06 selected work</div>
   <h2>Things I&rsquo;ve <span class="grad">delivered</span></h2>
   <div class="cards2">
     <div class="card work rv tilt"><div class="stat grad">Risk</div><div class="statl">// register &amp; annual cycle</div><h3>Cybersecurity risk assessment cycle</h3><p>Maintain the information security risk register, run the annual assessment cycle and track treatment plans to closure, with reporting to management.</p><div class="chips"><span class="chip c2">Risk register</span><span class="chip c2">Treatment plans</span></div></div>
@@ -316,7 +354,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="eyebrow">// 06 experience</div>
+  <div class="eyebrow">// 07 experience</div>
   <h2>Experience &amp; <span class="grad">leadership</span></h2>
   <div class="tl">
     <div class="card job rv"><div class="when">Sep 2025 &ndash; present</div><h3>Cybersecurity GRC Specialist</h3><div class="org">Healthcare group &middot; Saudi Arabia &middot; Full time</div>
@@ -330,7 +368,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="certs"><div class="wrap">
-  <div class="eyebrow">// 07 learning</div>
+  <div class="eyebrow">// 08 learning</div>
   <h2>Certificates &amp; <span class="grad">training</span></h2>
   <div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div class="card cert rv tilt"><div class="y">OCEG</div><h3>GRCP &mdash; GRC Professional</h3><p>Governance, risk and compliance integrated approach</p></div>
@@ -343,7 +381,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="eyebrow">// 08 skills</div>
+  <div class="eyebrow">// 09 skills</div>
   <h2>What I <span class="grad">bring</span></h2>
   <div class="skills">
     <div class="card rv"><h3>Technical</h3>
@@ -354,7 +392,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <section id="terminal"><div class="wrap">
-  <div class="eyebrow">// 09 terminal</div>
+  <div class="eyebrow">// 10 terminal</div>
   <h2>Ask my <span class="grad">terminal</span></h2>
   <div class="term rv">
     <div class="bar2"><i style="background:#ef4444"></i><i style="background:#eab308"></i><i style="background:#22c55e"></i><span>khalid@grc: ~</span></div>
@@ -365,7 +403,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 <section id="contact"><div class="wrap">
   <div class="card contact rv">
-    <div class="eyebrow">// 10 contact</div>
+    <div class="eyebrow">// 11 contact</div>
     <h2>Let&rsquo;s <span class="grad">talk</span></h2>
     <p>Working on a risk, compliance or audit challenge, or want to talk GRC? The best way to reach me is LinkedIn.</p>
     <div class="btns" style="justify-content:center">
@@ -376,7 +414,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
 </div></section>
 
 <footer><div class="wrap">&copy; <span id="yr"></span> Khalid AlFauzan &middot; Cybersecurity GRC</div></footer>
-<button id="top" aria-label="Back to top">&uarr;</button>
+<div id="pal" aria-hidden="true"><div class="pbox" role="dialog" aria-label="Command palette"><input id="pin" type="text" placeholder="Jump to a section or run an action..." autocomplete="off" spellcheck="false"><div class="plist" id="plist"></div><div class="phint">&uarr;&darr; move &middot; Enter select &middot; Esc close</div></div></div><button id="top" aria-label="Back to top">&uarr;</button>
 
 <script>
 (function(){
@@ -545,6 +583,96 @@ footer{padding:34px 0 50px;text-align:center;color:var(--subtle);font-size:.85re
   line('Welcome. Type help, or tap a command below.','h');
   var qk=d.getElementById('qk');
   ['help','whoami','focus','frameworks','cycle','experience','skills','contact'].forEach(function(c){var b=d.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){run(c)};qk.appendChild(b)});
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  // framework explorer
+  var F={
+   ecc:[
+    ['1','Cybersecurity Governance','Strategy, policies and procedures, roles and responsibilities, risk management, awareness and training, and compliance.','I review policies and standards, run risk assessments and awareness programs, and monitor compliance.',1],
+    ['2','Cybersecurity Defense','Technical protection: asset, identity, network, email, vulnerability and event management.','I follow up with the technical teams and track remediation. I do not run the tools myself.',0],
+    ['3','Cybersecurity Resilience','Business continuity aspects of cybersecurity, so critical services can recover after an incident.','',0],
+    ['4','Third-Party & Cloud Computing','Security requirements for suppliers, outsourcing and cloud services.','I assess vendors and suppliers, from onboarding reviews to ongoing monitoring.',1],
+    ['5','Industrial Control Systems','Protecting operational technology and industrial control systems.','',0]
+   ],
+   iso:[
+    ['A.5','Organizational controls','Policies, roles, asset ownership, supplier relationships, incident management and legal and regulatory compliance.','This is my home ground: policies, supplier risk, audit evidence and compliance.',1],
+    ['A.6','People controls','Screening, terms of employment, awareness and training, and responsibilities that continue after someone leaves.','I build and run security awareness and training.',1],
+    ['A.7','Physical controls','Secure areas, equipment protection and clear-desk practices.','',0],
+    ['A.8','Technological controls','Access control, cryptography, secure development, logging, network and vulnerability management.','I follow up on remediation and report progress to management.',0]
+   ]};
+  var grid=d.getElementById('fgrid'),det=d.getElementById('fdet'),cur='ecc';
+  function showItem(it,btn){
+    d.querySelectorAll('.fd').forEach(function(b){b.classList.toggle('on',b===btn)});
+    det.innerHTML='';
+    var h=d.createElement('h3');h.textContent=it[0]+'  '+it[1];det.appendChild(h);
+    var p=d.createElement('div');p.textContent=it[2];det.appendChild(p);
+    if(it[3]){var w=d.createElement('div');w.className='w';w.textContent='Where I come in: '+it[3];det.appendChild(w)}
+  }
+  function render(k){
+    cur=k;grid.innerHTML='';
+    d.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+    F[k].forEach(function(it,i){
+      var b=d.createElement('button');b.type='button';b.className='fd';
+      var n=d.createElement('div');n.className='n';n.textContent=(k==='ecc'?'Domain ':'Theme ')+it[0];
+      var t=d.createElement('b');t.textContent=it[1];
+      b.appendChild(n);b.appendChild(t);
+      if(it[4]){var m=d.createElement('span');m.className='me';m.textContent='my focus';b.appendChild(m)}
+      b.onclick=function(){showItem(it,b)};grid.appendChild(b);
+      if(i===0)showItem(it,b);
+    });
+  }
+  d.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){render(b.dataset.k)}});
+  render('ecc');
+
+  // command palette
+  var pal=d.getElementById('pal'),pin=d.getElementById('pin'),pl=d.getElementById('plist'),idx=0,shown=[];
+  function go(id){var e=d.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})}
+  var acts=[
+    ['Go to About','section',function(){go('about')}],
+    ['Go to Playground (risk matrix)','section',function(){go('play')}],
+    ['Go to Framework explorer','section',function(){go('frameworks')}],
+    ['Go to Selected work','section',function(){go('work')}],
+    ['Go to Experience','section',function(){go('experience')}],
+    ['Go to Certificates and training','section',function(){go('certs')}],
+    ['Go to Terminal','section',function(){go('terminal');setTimeout(function(){var i=d.getElementById('tin');if(i)i.focus({preventScroll:true})},700)}],
+    ['Go to Contact','section',function(){go('contact')}],
+    ['Toggle dark / light mode','action',function(){d.getElementById('theme').click()}],
+    ['Open LinkedIn','link',function(){open('https://www.linkedin.com/in/khalid-alfauzan-a98272231/','_blank','noopener')}],
+    ['Open GitHub','link',function(){open('https://github.com/Khalid-l','_blank','noopener')}],
+    ['Back to top','action',function(){scrollTo({top:0,behavior:'smooth'})}]
+  ];
+  function draw(){
+    var q=pin.value.toLowerCase().trim();
+    shown=acts.filter(function(a){return !q||a[0].toLowerCase().indexOf(q)>-1});
+    if(idx>=shown.length)idx=0;
+    pl.innerHTML='';
+    shown.forEach(function(a,i){
+      var r=d.createElement('div');r.className='pitem'+(i===idx?' on':'');
+      var s=d.createElement('span');s.textContent=a[0];var m=d.createElement('small');m.textContent=a[1];
+      r.appendChild(s);r.appendChild(m);
+      r.onmousemove=function(){if(idx!==i){idx=i;draw()}};
+      r.onclick=function(){run(i)};pl.appendChild(r);
+    });
+    if(!shown.length){var e=d.createElement('div');e.className='pitem';e.textContent='No match. Try "work" or "contact".';pl.appendChild(e)}
+  }
+  function openP(){pal.classList.add('open');pal.setAttribute('aria-hidden','false');pin.value='';idx=0;draw();setTimeout(function(){pin.focus()},20)}
+  function closeP(){pal.classList.remove('open');pal.setAttribute('aria-hidden','true')}
+  function run(i){var a=shown[i];if(!a)return;closeP();a[2]()}
+  d.getElementById('palbtn').onclick=openP;
+  pal.addEventListener('mousedown',function(e){if(e.target===pal)closeP()});
+  pin.addEventListener('input',function(){idx=0;draw()});
+  pin.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){idx=Math.min(shown.length-1,idx+1);draw();e.preventDefault()}
+    else if(e.key==='ArrowUp'){idx=Math.max(0,idx-1);draw();e.preventDefault()}
+    else if(e.key==='Enter'){run(idx);e.preventDefault()}
+  });
+  d.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closeP():openP()}
+    else if(e.key==='Escape')closeP();
+  });
 })();
 </script>
 </body>
